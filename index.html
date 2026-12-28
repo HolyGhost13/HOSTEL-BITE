@@ -27,7 +27,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--g);padd
 nav button{flex:1;background:none;color:#fff;font-size:.8rem;padding:8px 2px}nav button.on{color:var(--y)}
 </style><style>.ico{height:100px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:linear-gradient(135deg,#ffe38a,#ffc814)}.card{box-shadow:0 3px 10px #0002}header{background:linear-gradient(135deg,#0b4a24,#14702f)}</style></head><body><div class="w">
 <header><div><b>HOSTEL <i>BITE</i></b><br>Chagua. Agiza. Tunakuletea.</div><button class="y" id="lang"></button></header>
-<p style="text-align:center;margin:10px">+255 743 944 558 · <a style="color:var(--t);font-weight:700" href="tel:+255743944558">Piga / Call</a> · <a style="color:var(--t);font-weight:700" href="https://wa.me/255743944558" target="_blank">WhatsApp</a></p><div id="bar" style="padding:0 8px;display:flex;gap:6px;justify-content:center"><button class="y" id="inst">📲 Install App</button><button class="y" id="share">📤 Share App</button><button class="y" id="bell">🔔 Allow Alerts</button><button class="y" id="arifa">📢 Notifications</button></div><style>#bar button{flex:1;min-width:0;font-size:.75rem;padding:8px 4px}#bar button[hidden]{display:none}</style><div id="news" style="margin:0 12px"></div><main id="m"></main></div><div id="toast" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:500px;margin:auto;background:var(--g);color:#fff;border:2px solid var(--y);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:20"><span style="flex:1"></span><button class="y" data-a="tab" data-v="2"></button></div><style>#toast[hidden]{display:none!important}</style><nav id="nav"></nav>
+<p style="text-align:center;margin:10px">+255 743 944 558 · <a style="color:var(--t);font-weight:700" href="tel:+255743944558">Piga / Call</a> · <a style="color:var(--t);font-weight:700" href="https://wa.me/255743944558" target="_blank">WhatsApp</a></p><div id="bar" style="padding:0 8px;display:flex;gap:6px;justify-content:center"><button class="y" id="inst">📲 Install App</button><button class="y" id="share">📤 Share App</button><button class="y" id="arifa">📢 Notifications</button><button class="y" id="pushbtn">🔔 Ruhusu arifa</button></div><style>#bar button{flex:1;min-width:0;font-size:.75rem;padding:8px 4px}#bar button[hidden]{display:none}</style><div id="news" style="margin:0 12px"></div><main id="m"></main></div><div id="toast" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:500px;margin:auto;background:var(--g);color:#fff;border:2px solid var(--y);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:20"><span style="flex:1"></span><button class="y" data-a="tab" data-v="2"></button></div><style>#toast[hidden]{display:none!important}</style><div id="ask" hidden style="position:fixed;inset:0;background:#0009;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:var(--card);border:2px solid var(--y);border-radius:18px;padding:20px;max-width:340px;text-align:center"><p style="font-weight:700">🔔 Allow notifications to get offers and announcements<br><small>Ruhusu arifa upate ofa na matangazo</small></p><button class="g" id="bell">Allow</button> <button id="later">Later</button></div></div><style>#ask[hidden]{display:none!important}</style><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
 // Namba za WhatsApp (mfano 2557XXXXXXXX), menyu na bei: badilisha hapa
@@ -55,7 +55,7 @@ btns+=conf===ci?`<p><b>${sw?"Hakikisha oda yako":"Check your order"}: ${c[0]}</b
 if(count)h+=`<h2>${sw?"Malipo":"Payment"}</h2><select id="pay"><option value="cash">Cash</option><option value="simu" ${S.pay=="simu"?"selected":""}>${sw?"Kwa simu (Mobile money)":"Mobile money"}</option></select><p id="payinfo" ${S.pay=="simu"?"":"hidden"}>${sw?"Lipa kwenda":"Pay to"} <b>0743 944 558</b><br>${sw?"Jina":"Name"}: <b>Albert Christopher Mkama</b></p><input id="payphone" type="tel" placeholder="${sw?"Namba unayolipia nayo":"Number you pay from"}" value="${esc(S.payphone||"")}" ${S.pay=="simu"?"":"hidden"}>`+btns;
 else h+=`<p>${t[9]}</p>`;h+=`<p role="status">${note}</p>${note==t[14]?`<button class="y" style="width:100%" data-a="tab" data-v="4">${sw?"Nenda kwenye Wasifu":"Go to Profile"}</button>`:""}</section>`}
 else if(tab==3)h=`<section><h2>${t[3]}</h2>${S.orders.map((o,i)=>typeof o=="string"?`<p style="white-space:pre-line">${esc(o)}</p>`:`<p style="white-space:pre-line">${esc(o.text)}</p><p>${o.sent?"✅ Imefika kwa admin":"⚠️ Haijafika kwenye app"}</p>${o.got?"<b>✅ Umethibitisha kupokea</b>":`<button class="g" data-a="got" data-v="${i}">Nimepokea chakula</button>`}${o.sent?"":` <button data-a="again" data-v="${i}">Tuma tena kwenye app</button>`}`).join("<hr>")||t[15]}</section>`;
-else h=`<section><h2>${t[4]}</h2><input id="name" placeholder="${t[10]}" value="${esc(S.name)}"><input id="phone" type="tel" inputmode="tel" placeholder="${lang=="sw"?"Namba ya simu":"Phone number"}" value="${esc(S.phone)}"><select id="block"><option value="">Block</option>${[..."ABCDEF"].map(b=>`<option value="${b}" ${S.block==b?"selected":""}>Block ${b}</option>`).join("")}</select><input id="room" placeholder="${t[11]}" value="${esc(S.room)}"><button class="g" style="width:100%" data-a="profile">${lang=="sw"?"Thibitisha wasifu":"Confirm profile"}</button><p role="status">${pmsg}</p>${isAdmin?`<h2>Admin</h2><input id="pin" type="password" placeholder="Neno la siri la admin" value="${esc(pin)}"><button class="g" data-a="admin">Ona oda zote</button><h2>Tangazo</h2><textarea id="msg" rows="3" maxlength="300" placeholder="Andika tangazo" style="width:100%;font:inherit">${esc(msg)}</textarea><select id="hours"><option value="1">Saa 1</option><option value="6">Saa 6</option><option value="24" selected>Siku 1</option><option value="72">Siku 3</option></select><button class="g" data-a="post">Tuma tangazo</button><p>${amsg}</p>${admin.map(o=>`<hr><p style="white-space:pre-line">${esc(o.text)}</p><b>${o.got?"✅ Mteja amepokea":"⏳ Bado"}</b>`).join("")}`:""}</section>`;
+else h=`<section><h2>${t[4]}</h2><input id="name" placeholder="${t[10]}" value="${esc(S.name)}"><input id="phone" type="tel" inputmode="tel" placeholder="${lang=="sw"?"Namba ya simu":"Phone number"}" value="${esc(S.phone)}"><select id="block"><option value="">Block</option>${[..."ABCDEF"].map(b=>`<option value="${b}" ${S.block==b?"selected":""}>Block ${b}</option>`).join("")}</select><input id="room" placeholder="${t[11]}" value="${esc(S.room)}"><button class="g" style="width:100%" data-a="profile">${lang=="sw"?"Thibitisha wasifu":"Confirm profile"}</button><p role="status">${pmsg}</p>${isAdmin?`<h2>Admin</h2><input id="pin" type="password" placeholder="Neno la siri la admin" value="${esc(pin)}"><button class="g" data-a="admin">Ona oda zote</button> <button class="y" data-a="adminpush">🔔 Washa arifa za Admin</button><h2>Tangazo</h2><textarea id="msg" rows="3" maxlength="300" placeholder="Andika tangazo" style="width:100%;font:inherit">${esc(msg)}</textarea><select id="hours"><option value="1">Saa 1</option><option value="6">Saa 6</option><option value="24" selected>Siku 1</option><option value="72">Siku 3</option></select><button class="g" data-a="post">Tuma tangazo</button><p>${amsg}</p>${admin.map(o=>`<hr><p style="white-space:pre-line">${esc(o.text)}</p><b>${o.got?"✅ Mteja amepokea":"⏳ Bado"}</b>`).join("")}`:""}</section>`;
 $("m").innerHTML=h}
 document.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,v=b.dataset.v;note="";if(a!="profile")pmsg="";
 if(a=="ask"){if(!S.name.trim()||!S.room.trim()||!S.block||!S.phone.trim()){conf=-1;note=T[lang][14]}else conf=+v}else if(a!="send")conf=-1;
@@ -68,6 +68,7 @@ if(a=="profile"){const ok=S.name.trim()&&S.phone.trim()&&S.block&&S.room.trim();
 if(a=="got"){got(+v);return}
 if(a=="again"){const o=S.orders[+v];api({a:"new",id:o.id,text:o.text}).then(()=>{o.sent=true;save();draw()}).catch(e=>alert(e.message));return}
 if(a=="admin"){load();return}
+if(a=="adminpush"){enableAdminPush();return}
 if(a=="post"){api({a:"post",pin,text:msg,hours:+$("hours").value}).then(()=>{amsg="✅ Tangazo limetumwa";msg="";draw();news()}).catch(e=>{amsg=esc(e.message);draw()});return}
 if(a=="send"){if(!S.name.trim()||!S.room.trim()||!S.block||!S.phone.trim())note=T[lang][14];else if(S.pay=="simu"&&!(S.payphone||"").trim())note=lang=="sw"?"Andika namba unayolipia nayo.":"Enter the number you pay from.";else{let sum=0;const L=Object.entries(S.cart).filter(([k])=>k.split("-")[0]==v).map(([k,n])=>{const f=foods[k.split("-")[1]];sum+=f[1]*n;return n+" × "+f[0]});
 const id="HB"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();const o=["Oda "+id,cafes[v][0],...L,(lang=="sw"?"Jumla ya vyakula: ":"Food total: ")+tsh(sum),"Delivery fee: "+tsh(500),(lang=="sw"?"Jumla kuu: ":"Total: ")+tsh(sum+500),S.name+", Block "+S.block+", "+(lang=="sw"?"Chumba ":"Room ")+S.room,(lang=="sw"?"Simu: ":"Phone: ")+S.phone,(lang=="sw"?"Malipo: ":"Payment: ")+(S.pay=="simu"?"Mobile money (0743944558, Albert Christopher Mkama). "+(lang=="sw"?"Nalipa kutoka: ":"Paying from: ")+S.payphone:"Cash")].join("\n");
@@ -78,7 +79,7 @@ const PIC={"maji": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
 const pic=f=>{const n=f[0];return /^Maji/.test(n)?PIC.maji:/^Chai/.test(n)?PIC.chai:f[2]==4?"":/Juice/.test(n)?PIC.juice:/Cake|Keki/.test(n)?PIC.keki:(f[2]==2||f[2]==3)&&/Kuku/.test(n)&&!/Shingo/.test(n)?PIC.wali:""};
 const EM=["🍗","☕","🍛","🍚","🍲","🍌","🍟","🥤","🧃","🍰"];
 let pmsg="",timer;
-function toast(n){const b=$("toast");b.children[0].textContent="✅ "+n+(lang=="sw"?" imewekwa kikapuni":" added to cart");b.children[1].textContent=lang=="sw"?"Ona Kikapu":"View Cart";b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,4000)}
+function toast(n){const b=$("toast");b.children[1].hidden=false;b.children[0].textContent="✅ "+n+(lang=="sw"?" imewekwa kikapuni":" added to cart");b.children[1].textContent=lang=="sw"?"Ona Kikapu":"View Cart";b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,4000)}
 let isAdmin=location.hash=="#admin",taps=0,pin="",admin=[],amsg="";
 async function api(body){
 if(!window.API)throw Error("Weka link kwenye config.js");
@@ -87,7 +88,7 @@ if(!d.ok)throw Error(d.error);return d}
 async function got(i){const o=S.orders[i];
 window.open("https://wa.me/255743944558?text="+encodeURIComponent("Nimepokea chakula. Oda "+o.id),"_blank");
 try{await api({a:"got",id:o.id});o.got=true;save();draw()}catch(e){alert(e.message)}}
-async function load(){try{admin=(await api({a:"list",pin})).orders;amsg="Oda "+admin.length}catch(e){admin=[];amsg=esc(e.message)}draw()}
+async function load(){try{admin=(await api({a:"list",pin})).orders;amsg="Oda "+admin.length;if(window.Notification&&Notification.permission==="granted"&&OS){OS.User.addTag("role","admin");amsg+=" · Arifa za Admin zimeunganishwa"}}catch(e){admin=[];amsg=esc(e.message)}draw()}
 setInterval(()=>{if(tab==4&&admin.length&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))load()},30000);
 draw();
 let msg="",ask;
@@ -103,17 +104,103 @@ $("news").onclick=async e=>{if(e.target.closest("[data-h]")){hist=!hist;showNews
 const b=e.target.closest("[data-n]");if(!b)return;const id=b.dataset.n;
 if(isAdmin&&hist){if(!pin)return alert("Andika neno la siri la admin kwanza.");try{await api({a:"del",pin,id});news()}catch(x){alert(x.message)}}
 else{gone.push(id);try{localStorage.hbgone=JSON.stringify(gone.slice(-50))}catch(x){}showNews()}};
-async function news(){try{notes=[].concat((await api({a:"news"})).news||[]).filter(n=>n&&n.id);showNews()}catch(e){}}
+async function news(){try{notes=[].concat((await api({a:"news"})).news||[]).filter(n=>n&&n.id);showNews();alertNew()}catch(e){}}
 news();setInterval(news,60000);setInterval(showNews,30000);showNews();
 document.addEventListener("click",e=>{if(!e.target.closest("#news,#arifa"))setTimeout(showNews)});
 const standalone=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;
 $("inst").hidden=!!standalone;
-$("bell").hidden=!window.OS_APP||(window.Notification&&Notification.permission=="granted");
-let OS;
-if(window.OS_APP){window.OneSignalDeferred=[async o=>{await o.init({appId:window.OS_APP,serviceWorkerPath:"HOSTEL-BITE/push/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/HOSTEL-BITE/push/"}});OS=o}];
-const t=document.createElement("script");t.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";t.defer=true;document.head.appendChild(t)}
-$("bell").onclick=async()=>{if(!OS)return alert(lang=="en"?"Try again in a moment. On iPhone, add the app to Home Screen first.":"Jaribu tena baada ya muda mfupi. Kwa iPhone, weka app kwenye Home Screen kwanza.");
-await OS.Notifications.requestPermission();if(window.Notification&&Notification.permission=="granted")$("bell").hidden=true};
+let OS=null,osReady=null;
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+if(window.OS_APP){
+  osReady=new Promise((resolve,reject)=>{
+    window.OneSignalDeferred.push(async oneSignal=>{
+      try{
+        await oneSignal.init({
+          appId:window.OS_APP,
+          serviceWorkerPath:"/HOSTEL-BITE/push/OneSignalSDKWorker.js",
+          serviceWorkerParam:{scope:"/HOSTEL-BITE/push/"}
+        });
+        OS=oneSignal;
+        resolve(oneSignal);
+      }catch(err){reject(err)}
+    });
+  });
+  const sdk=document.createElement("script");
+  sdk.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+  sdk.defer=true;
+  sdk.onerror=()=>console.error("OneSignal SDK failed to load");
+  document.head.appendChild(sdk);
+}else{
+  console.error("OS_APP haipo kwenye config.js");
+}
+
+function updatePermissionPrompt(){
+  const supported="Notification" in window;
+  $("ask").hidden=!(supported&&Notification.permission==="default");
+  if(!supported){$("bell").textContent=lang==="sw"?"Browser haitumii arifa":"Notifications unsupported";}
+}
+updatePermissionPrompt();
+$("later").onclick=()=>{$("ask").hidden=true;};
+
+async function enablePush(adminMode=false){
+  const en=lang==="en";
+  if(!("Notification" in window)){
+    alert(en?"This browser does not support web notifications.":"Browser hii haitumii web notifications.");return;
+  }
+  if(!window.OS_APP){
+    alert(en?"Notification setup is incomplete. Please contact the site administrator.":"Mipangilio ya OneSignal haijakamilika. Wasiliana na msimamizi wa site.");return;
+  }
+  if(!OS){
+    alert(en?"Notifications are still loading. Please tap Allow again in a moment.":"Mfumo wa arifa bado unafunguka. Bonyeza Ruhusu tena baada ya muda mfupi.");return;
+  }
+  try{
+    await OS.Notifications.requestPermission();
+    if(Notification.permission!=="granted"){
+      alert(en?"Permission was not granted. Enable notifications in your browser site settings.":"Hujaruhusu arifa. Nenda kwenye Site settings za browser uruhusu Notifications.");
+      updatePermissionPrompt();return;
+    }
+    await OS.User.PushSubscription.optIn();
+    if(adminMode||isAdmin){
+      OS.User.addTag("role","admin");
+      amsg=en?"Admin notifications enabled on this device.":"Arifa za Admin zimewashwa kwenye kifaa hiki.";
+      draw();
+    }else{
+      OS.User.addTag("role","customer");
+    }
+    $("ask").hidden=true;
+    alert(en?"Notifications enabled successfully.":"Umefanikiwa kuwasha notifications.");
+  }catch(err){
+    console.error("OneSignal permission/subscription error:",err);
+    alert((en?"Could not enable notifications: ":"Imeshindikana kuwasha notifications: ")+(err.message||err));
+  }
+  updatePermissionPrompt();
+}
+async function enableAdminPush(){
+  if(!pin){alert(lang==="sw"?"Kwanza ingiza PIN ya Admin na bonyeza Ona oda zote.":"Enter the Admin PIN and verify it first.");return;}
+  try{
+    await api({a:"list",pin});
+    if(!OS){alert(lang==="sw"?"OneSignal bado inafunguka. Jaribu tena muda mfupi.":"OneSignal is still loading. Try again shortly.");return;}
+    if(Notification.permission!=="granted"){
+      await enablePush(true);return;
+    }
+    await OS.User.PushSubscription.optIn();
+    OS.User.addTag("role","admin");
+    amsg=lang==="sw"?"✅ Kifaa hiki kimesajiliwa kupokea oda mpya.":"✅ This device is registered for new-order alerts.";
+    draw();
+  }catch(err){alert(err.message||String(err));}
+}
+$("bell").onclick=()=>enablePush(false);
+$("pushbtn").onclick=()=>enablePush(false);
+let ac;
+addEventListener("pointerdown",()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();if(ac.state=="suspended")ac.resume()});
+function beep(){if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!ac)return;
+[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=[880,1100,1320][i];g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.23)})}
+async function alertNew(){const n=notes.find(x=>x.exp>Date.now());if(!n)return;
+let old;try{old=localStorage.hbseen;localStorage.hbseen=n.id}catch(e){}
+if(old==n.id)return;
+beep();
+const t=$("toast");t.children[0].textContent="📢 "+n.text;t.children[1].textContent=lang=="en"?"View Cart":"Ona Kikapu";t.children[1].hidden=true;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,8000);
+if(!window.OS_APP&&window.Notification&&Notification.permission=="granted"&&navigator.serviceWorker)try{(await navigator.serviceWorker.ready).showNotification("Hostel Bite",{body:n.text,icon:"icon-192.png",vibrate:[200,100,200],tag:n.id,silent:false})}catch(e){}}
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e});
 $("share").onclick=async()=>{const u="https://holyghost13.github.io/HOSTEL-BITE/";
 try{if(navigator.share)await navigator.share({title:"Hostel Bite",url:u});else window.open("https://wa.me/?text="+encodeURIComponent("Hostel Bite "+u),"_blank")}catch(e){}};
