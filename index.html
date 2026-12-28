@@ -103,7 +103,7 @@ $("news").onclick=async e=>{if(e.target.closest("[data-h]")){hist=!hist;showNews
 const b=e.target.closest("[data-n]");if(!b)return;const id=b.dataset.n;
 if(isAdmin&&hist){if(!pin)return alert("Andika neno la siri la admin kwanza.");try{await api({a:"del",pin,id});news()}catch(x){alert(x.message)}}
 else{gone.push(id);try{localStorage.hbgone=JSON.stringify(gone.slice(-50))}catch(x){}showNews()}};
-async function news(){try{notes=(await api({a:"news"})).news||[];showNews()}catch(e){}}
+async function news(){try{notes=[].concat((await api({a:"news"})).news||[]).filter(n=>n&&n.id);showNews()}catch(e){}}
 news();setInterval(news,60000);setInterval(showNews,30000);showNews();
 document.addEventListener("click",e=>{if(!e.target.closest("#news,#arifa"))setTimeout(showNews)});
 const standalone=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;
