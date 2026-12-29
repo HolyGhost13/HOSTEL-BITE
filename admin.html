@@ -5,11 +5,11 @@
 h1{color:#ffc814;margin:4px 0 12px}button,input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:4px 0;border-radius:12px;border:1px solid #567}
 button{background:#ffc814;color:#10240f;font-weight:700}.c{background:#1a241e;border-radius:14px;padding:12px;margin:10px 0;white-space:pre-line}</style></head><body>
 <h1>HB Admin</h1>
-<input id="pin" type="password" placeholder="Neno la siri">
-<button id="go">Ingia / Onyesha upya</button><button id="push">🔔 Washa arifa za oda</button><p id="msg" role="status"></p>
+<div id="login"><input id="pin" type="password" placeholder="Neno la siri"><button id="go">Ingia</button></div><p id="msg" role="status"></p>
+<div id="app" hidden><button id="reload">🔄 Onyesha upya</button><button id="push">🔔 Washa arifa za oda</button>
 <textarea id="text" rows="3" maxlength="300" placeholder="Andika tangazo"></textarea>
 <select id="hours"><option value="1">Saa 1</option><option value="6">Saa 6</option><option value="24" selected>Siku 1</option><option value="72">Siku 3</option></select>
-<button id="post">Tuma tangazo</button><div id="news"></div><h2>Oda</h2><div id="list"></div>
+<button id="post">Tuma tangazo</button><div id="news"></div><h2>Oda</h2><button id="clear">🗑️ Futa oda zote zilizopokelewa</button><div id="list"></div><button id="exit">Toka</button></div>
 <script src="config.js"></script>
 <script>
 const $=i=>document.getElementById(i);let OS=null,known=null,ac;
@@ -18,22 +18,29 @@ async function api(b){const d=await(await fetch(window.API,{method:"POST",body:J
 const say=t=>$("msg").textContent=t;
 function card(text,extra){const d=document.createElement("div");d.className="c";d.textContent=text;if(extra)d.append(extra);return d}
 function beep(){navigator.vibrate&&navigator.vibrate([300,100,300]);if(!ac)return;const o=ac.createOscillator();o.frequency.value=1100;o.connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}
+let inside=false;
 async function load(){const pin=$("pin").value;if(!pin)return;
 try{const L=(await api({a:"list",pin})).orders;try{localStorage.hbpin=pin}catch(e){}
+inside=true;$("login").hidden=true;$("app").hidden=false;
 if(known&&L.some(o=>!known.has(o.id))){beep();say("🔔 Oda mpya!")}else say("Oda "+L.length);
 known=new Set(L.map(o=>o.id));
-$("list").replaceChildren(...L.map(o=>card(o.text+"\n"+(o.got?"✅ Mteja amepokea":"⏳ Bado"))));
+$("list").replaceChildren(...L.map(o=>{let b;if(o.got){b=document.createElement("button");b.textContent="🗑️ Futa";b.onclick=()=>clearOrders(o.id)}return card(o.text+"\n"+(o.got?"✅ Mteja amepokea":"⏳ Bado"),b)}));
 const N=(await api({a:"news"})).news||[];
 $("news").replaceChildren(...N.map(n=>{const b=document.createElement("button");b.textContent="🗑️ Futa";b.onclick=async()=>{try{await api({a:"del",pin,id:n.id});load()}catch(e){say(e.message)}};return card("📢 "+n.text,b)}));
 const sub=OS&&OS.User.PushSubscription.id;
 if(sub&&OS.User.PushSubscription.optedIn){await api({a:"admin",pin,sub});say($("msg").textContent+" · Arifa za Admin zimeunganishwa")}
 }catch(e){say(e.message)}}
 $("go").onclick=()=>{const A=window.AudioContext||window.webkitAudioContext;if(A)ac=ac||new A();load()};
+let armed=0;
+async function clearOrders(id){try{await api({a:"clear",pin:$("pin").value,id});await load();say("✅ Imefutwa")}catch(e){say(e.message)}}
+$("clear").onclick=()=>{if(Date.now()-armed>5000){armed=Date.now();return say("Gusa tena ili kuthibitisha kufuta.")}armed=0;clearOrders()};
+$("reload").onclick=()=>load();
+$("exit").onclick=()=>{try{delete localStorage.hbpin}catch(e){}location.reload()};
 $("post").onclick=async()=>{try{await api({a:"post",pin:$("pin").value,text:$("text").value,hours:+$("hours").value});$("text").value="";say("✅ Tangazo limetumwa");load()}catch(e){say(e.message)}};
 $("push").onclick=async()=>{if(!OS)return say("Subiri sekunde chache, jaribu tena.");
 try{await OS.Notifications.requestPermission();await OS.User.PushSubscription.optIn();setTimeout(load,3000)}catch(e){say(e.message)}};
 if(window.OS_APP){window.OneSignalDeferred=[async o=>{await o.init({appId:window.OS_APP,serviceWorkerPath:"/HOSTEL-BITE/push/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/HOSTEL-BITE/push/"}});OS=o;load()}];
 const s=document.createElement("script");s.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";s.defer=true;document.head.appendChild(s)}
 if(navigator.serviceWorker)navigator.serviceWorker.register("sw.js");
-load();setInterval(load,30000);
+load();setInterval(()=>{if(inside)load()},30000);
 </script></body></html>
